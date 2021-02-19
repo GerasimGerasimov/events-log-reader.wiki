@@ -1,10 +1,11 @@
 ## Выдать список уникальных дат
 на лету преобразуя знач-я столбца utime в дату
 ```SQL
-SELECT DISTINCT date(datetime(utime/1000, 'unixepoch','localtime'))
+SELECT DISTINCT date(datetime(utime/1000, 'unixepoch','localtime')) AS dates
 FROM events
 ORDER BY utime
 ```
+AS **dates** - название возвращаемого столбца (иначе он буде называться _date(datetime(utime/1000, 'unixepoch','localtime'))_)
 
 ## Получение списка строк соответствующих заданной дате:
 ```SQL
