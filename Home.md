@@ -1,6 +1,6 @@
-## Welcome to the events-log-reader wiki!
+# Welcome to the events-log-reader wiki!
 
-# вопросы с датой временем
+## Вопросы с датой временем
 utime можно перевести в дату SQL
 ```SQL
 SELECT DATETIME(ROUND(utime / 1000), 'unixepoch') AS isodate FROM events
@@ -21,7 +21,7 @@ UPDATE events SET utime = datetime(utime/1000, 'unixepoch')
 2021-02-18 04:26:38  
 2021-02-19 04:26:41  
 
-# Получить уникальные даты
+## Получить уникальные даты
 А теперь узнаю сколько у меня уникальных дат:
 ```SQL
 SELECT DISTINCT date(utime)
@@ -32,7 +32,7 @@ ORDER BY utime
 2021-02-18  
 2021-02-19  
 
-# Получить строки входящие в указанную дату
+## Получить строки входящие в указанную дату
 А теперь как прочитать столбцы принадлежащие одной дате:  
 ```SQL
 SELECT *
