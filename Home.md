@@ -11,7 +11,7 @@ SELECT DATETIME(ROUND(utime / 1000), 'unixepoch') AS isodate FROM events
 SELECT DATETIME(ROUND(utime / 1000), 'unixepoch', 'localtime') AS isodate FROM events
 ```
 Я преобразовал столбец с юникстайм в строковое время datetime
-```
+```SQL
 UPDATE events SET utime = datetime(utime/1000, 'unixepoch')
 ```
 
@@ -22,7 +22,7 @@ UPDATE events SET utime = datetime(utime/1000, 'unixepoch')
 2021-02-19 04:26:41  
 
 А теперь узнаю сколько у меня уникальных дат:
-```
+```SQL
 SELECT DISTINCT date(utime)
 FROM events
 ORDER BY utime
