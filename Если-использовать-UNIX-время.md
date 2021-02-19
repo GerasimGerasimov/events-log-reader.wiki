@@ -16,6 +16,7 @@ WHERE date(datetime(utime/1000, 'unixepoch','localtime')) = '2021-02-18'
 * в аргументе **'**2021-02-18**'** обязательно нужны ковычки, вот так 2021-02-18 не работает
 
 ## Подсчитать сколько строк удовлетворяет условию
+ключевое слово _COUNT_
 ```SQL
 SELECT COUNT(DISTINCT time(datetime(utime/1000, 'unixepoch','localtime'))) AS dates
 FROM events
