@@ -10,6 +10,11 @@ SELECT DATETIME(ROUND(utime / 1000), 'unixepoch') AS isodate FROM events
 ```SQL
 SELECT DATETIME(ROUND(utime / 1000), 'unixepoch', 'localtime') AS isodate FROM events
 ```
+Я преобразовал столбец с юникстайм в строковое время datetime
+```
+UPDATE events SET utime = datetime(utime/1000, 'unixepoch')
+```
+
 В итоге получаю столбец вроде:
 2021-02-18 04:06:37  
 2021-02-18 04:26:36  
@@ -22,6 +27,6 @@ SELECT DISTINCT date(utime)
 FROM events
 ORDER BY utime
 ```
-Получаю:
+Получаю:  
 2021-02-18  
 2021-02-19
